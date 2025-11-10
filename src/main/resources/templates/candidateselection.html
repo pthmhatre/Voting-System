@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Vote</title>
+</head>
+<body>
+    <h2>Welcome, <span th:text="${user.email}"></span></h2>
+    <p>Age: <span th:text="${user.age}"></span></p>
+
+    <h3>Select a Candidate:</h3>
+    <form th:action="@{/vote}" method="post">
+        <ul>
+            <li th:each="candidate : ${candidates}">
+                <input type="radio" name="candidateId" th:value="${candidate.id}" required>
+                <span th:text="${candidate.name}"></span> - <span th:text="${candidate.party}"></span>
+            </li>
+        </ul>
+        <input type="hidden" name="email" th:value="${user.email}">
+        <button type="submit">Vote</button>
+    </form>
+
+    <div th:if="${successMessage}">
+        <p th:text="${successMessage}"></p>
+    </div>
+
+    <div th:if="${errorMessage}">
+        <p th:text="${errorMessage}"></p>
+    </div>
+</body>
+</html>

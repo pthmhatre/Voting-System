@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Dashboard</h1>
+
+    <!-- Display session message -->
+    <p th:text="${message}"></p>
+
+    <!-- Voting Section -->
+    <h2>Vote for Your Favorite Level</h2>
+    <form action="/vote" method="POST" th:if="${message} != 'You have already voted.'">
+        <div>
+            <input type="radio" id="level1" name="level" value="Level1" required>
+            <label for="level1">Level 1</label>
+        </div>
+        <div>
+            <input type="radio" id="level2" name="level" value="Level2">
+            <label for="level2">Level 2</label>
+        </div>
+        <div>
+            <input type="radio" id="level3" name="level" value="Level3">
+            <label for="level3">Level 3</label>
+        </div>
+        <button type="submit">Vote</button>
+    </form>
+
+    <p th:if="${message} == 'You have already voted.'">You have already voted. Thank you for your participation!</p>
+
+
+    <!-- Logout Button -->
+    <form action="/logout" method="POST" style="margin-top: 20px;">
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>
